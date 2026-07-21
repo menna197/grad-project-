@@ -25,7 +25,7 @@ function InfoRow({ icon: Icon, iconColor, label, value, isDark }) {
     <div style={{
       display: 'flex', alignItems: 'center', gap: 14,
       padding: '12px 0',
-      borderBottom: `1px solid ${isDark ? '#1e293b' : '#f1f5f9'}`,
+      borderBottom: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
     }}>
       <div style={{
         width: 36, height: 36, borderRadius: 10,
@@ -40,14 +40,14 @@ function InfoRow({ icon: Icon, iconColor, label, value, isDark }) {
         <div style={{
           fontSize: 10, fontWeight: 700, letterSpacing: 0.8,
           textTransform: 'uppercase',
-          color: isDark ? '#475569' : '#94a3b8',
+          color: isDark ? '#94a3b8' : '#6b7280',
           marginBottom: 2,
         }}>
           {label}
         </div>
         <div style={{
           fontSize: 13.5, fontWeight: 600,
-          color: isDark ? '#e2e8f0' : '#1e293b',
+          color: isDark ? '#f1f5f9' : '#111827',
         }}>
           {value}
         </div>
@@ -72,7 +72,7 @@ function StatBadge({ value, label, color, isDark }) {
       }}>
         {value}
       </div>
-      <div style={{ fontSize: 10.5, color: isDark ? '#64748b' : '#94a3b8', fontWeight: 600 }}>
+      <div style={{ fontSize: 10.5, color: isDark ? '#94a3b8' : '#6b7280', fontWeight: 600 }}>
         {label}
       </div>
     </div>
@@ -124,11 +124,11 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
   if (!doctor) return null
 
   const initials   = doctor.full_name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()
-  const cardBg     = isDark ? '#0f172a' : '#ffffff'
-  const cardBorder = isDark ? '#1e293b' : '#e2e8f0'
+  const cardBg     = isDark ? '#1e293b' : '#ffffff'
+  const cardBorder = isDark ? '#334155' : '#e2e8f0'
   const cardShadow = isDark ? '0 4px 24px rgba(0,0,0,0.4)' : '0 4px 20px rgba(0,0,0,0.06)'
-  const textMain   = isDark ? '#f1f5f9' : '#0f172a'
-  const textSub    = isDark ? '#64748b' : '#94a3b8'
+  const textMain   = isDark ? '#f1f5f9' : '#111827'
+  const textSub    = isDark ? '#94a3b8' : '#6b7280'
 
   const sharedCard = {
     background: cardBg,
@@ -170,7 +170,7 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
           height: 150,
           background: isDark
             ? 'linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4c1d95 70%, #1e1b4b 100%)'
-            : 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%)',
+            : 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%)',
           position: 'relative',
           overflow: 'hidden',
         }}>
@@ -214,11 +214,11 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
             <div style={{ position: 'relative', flexShrink: 0 }}>
               <div style={{
                 width: 88, height: 88, borderRadius: 24,
-                background: 'linear-gradient(135deg, #6366f1, #a855f7)',
+                background: isDark ? 'linear-gradient(135deg,#6366f1,#a855f7)' : 'linear-gradient(135deg,#4f46e5,#7c3aed)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 30, fontWeight: 900, color: '#fff',
                 border: `4px solid ${cardBg}`,
-                boxShadow: '0 8px 32px rgba(99,102,241,0.45)',
+                boxShadow: isDark ? '0 8px 32px rgba(99,102,241,0.3)' : '0 8px 32px rgba(79,70,229,0.25)',
                 letterSpacing: -1,
               }}>
                 {initials}
@@ -241,8 +241,8 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
                   onChange={e => setEditForm(f => ({ ...f, full_name: e.target.value }))}
                   style={{
                     fontSize: 20, fontWeight: 800,
-                    background: isDark ? '#1e293b' : '#f8fafc',
-                    border: `1.5px solid ${isDark ? '#334155' : '#cbd5e1'}`,
+                    background: isDark ? '#0f172a' : '#f8fafc',
+                    border: `1.5px solid ${isDark ? '#334155' : '#e2e8f0'}`,
                     borderRadius: 8, padding: '5px 10px',
                     color: textMain, outline: 'none',
                     width: '100%', maxWidth: 320, display: 'block', marginBottom: 4,
@@ -253,7 +253,7 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
                   {doctor.full_name}
                 </div>
               )}
-              <div style={{ fontSize: 13, fontWeight: 600, color: '#818cf8', lineHeight: 1 }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: isDark ? '#818cf8' : '#4f46e5', lineHeight: 1 }}>
                 {doctor.specialty || 'Medical Professional'}
               </div>
             </div>
@@ -266,9 +266,9 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: 7,
                     padding: '9px 18px', borderRadius: 10,
-                    background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                    background: isDark ? 'linear-gradient(135deg, #6366f1, #8b5cf6)' : 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                     border: 'none', color: '#fff', fontSize: 13, fontWeight: 700,
-                    cursor: 'pointer', boxShadow: '0 4px 16px rgba(99,102,241,0.4)',
+                    cursor: 'pointer', boxShadow: isDark ? '0 4px 16px rgba(99,102,241,0.3)' : '0 4px 16px rgba(79,70,229,0.25)',
                     whiteSpace: 'nowrap',
                   }}
                 >
@@ -281,7 +281,7 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 6,
                       padding: '9px 16px', borderRadius: 10,
-                      background: saving ? '#374151' : 'linear-gradient(135deg,#059669,#10b981)',
+                      background: saving ? '#334155' : 'linear-gradient(135deg,#059669,#10b981)',
                       border: 'none', color: '#fff', fontSize: 13, fontWeight: 700,
                       cursor: saving ? 'not-allowed' : 'pointer',
                       boxShadow: '0 4px 16px rgba(16,185,129,0.35)',
@@ -317,32 +317,32 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
 
           {/* Stats row */}
           <div style={{ display: 'flex', gap: 12 }}>
-            <StatBadge value={totalJobs}  label="Total Studies"  color="#818cf8" isDark={isDark} />
-            <StatBadge value={completed}  label="Completed"      color="#4ade80" isDark={isDark} />
-            <StatBadge value={failed}     label="Failed"         color="#f87171" isDark={isDark} />
+            <StatBadge value={totalJobs}  label="Total Studies"  color={isDark ? '#818cf8' : '#4f46e5'} isDark={isDark} />
+            <StatBadge value={completed}  label="Completed"      color={isDark ? '#4ade80' : '#16a34a'} isDark={isDark} />
+            <StatBadge value={failed}     label="Failed"         color={isDark ? '#f87171' : '#dc2626'} isDark={isDark} />
             {avgEF !== null && (
-              <StatBadge value={`${avgEF}%`} label="Average EF"  color="#f472b6" isDark={isDark} />
+              <StatBadge value={`${avgEF}%`} label="Average EF"  color={isDark ? '#f472b6' : '#db2777'} isDark={isDark} />
             )}
           </div>
 
           {/* Account info */}
           <div style={{ ...sharedCard, padding: '20px 24px' }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: '#818cf8', letterSpacing: 0.8, textTransform: 'uppercase', marginBottom: 4 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: isDark ? '#818cf8' : '#4f46e5', letterSpacing: 0.8, textTransform: 'uppercase', marginBottom: 4 }}>
               Account Information
             </div>
             <div style={{ fontSize: 13, color: textSub, marginBottom: 16 }}>
               Your registered credentials and profile details
             </div>
 
-            <InfoRow icon={Mail}     iconColor="#818cf8" label="Email Address"   value={doctor.email}                           isDark={isDark} />
-            <InfoRow icon={Briefcase} iconColor="#a78bfa" label="Specialty"
+            <InfoRow icon={Mail}     iconColor={isDark ? '#818cf8' : '#4f46e5'} label="Email Address"   value={doctor.email}                           isDark={isDark} />
+            <InfoRow icon={Briefcase} iconColor={isDark ? '#a78bfa' : '#7c3aed'} label="Specialty"
               value={
                 isEditing
                   ? <select
                       value={editForm.specialty}
                       onChange={e => setEditForm(f => ({ ...f, specialty: e.target.value }))}
                       style={{
-                        background: isDark ? '#1e293b' : '#f8fafc',
+                        background: isDark ? '#0f172a' : '#f8fafc',
                         border: `1px solid ${cardBorder}`,
                         borderRadius: 6, padding: '4px 8px',
                         color: textMain, fontSize: 13, outline: 'none',
@@ -355,8 +355,8 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
               }
               isDark={isDark}
             />
-            <InfoRow icon={Shield}   iconColor="#34d399" label="License Number"  value={doctor.license_number || '—'}           isDark={isDark} />
-            <InfoRow icon={Calendar} iconColor="#60a5fa" label="Member Since"    value={memberSince}                            isDark={isDark} />
+            <InfoRow icon={Shield}   iconColor={isDark ? '#34d399' : '#059669'} label="License Number"  value={doctor.license_number || '—'}           isDark={isDark} />
+            <InfoRow icon={Calendar} iconColor={isDark ? '#60a5fa' : '#2563eb'} label="Member Since"    value={memberSince}                            isDark={isDark} />
           </div>
 
           {/* Security */}
@@ -408,14 +408,14 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
 
           {/* Quick Actions */}
           <div style={{ ...sharedCard, padding: '20px 20px' }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: '#818cf8', letterSpacing: 0.8, textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: isDark ? '#818cf8' : '#4f46e5', letterSpacing: 0.8, textTransform: 'uppercase', marginBottom: 14 }}>
               Quick Actions
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {[
-                { label: 'Dashboard',    icon: LayoutDashboard, key: 'dashboard',    color: '#818cf8', desc: 'Overview & analytics'   },
-                { label: 'New Analysis', icon: Plus,            key: 'new-analysis', color: '#4ade80', desc: 'Upload & analyze'        },
-                { label: 'Study History',icon: History,         key: 'history',      color: '#60a5fa', desc: 'Browse all studies'      },
+                { label: 'Dashboard',    icon: LayoutDashboard, key: 'dashboard',    color: isDark ? '#818cf8' : '#4f46e5', desc: 'Overview & analytics'   },
+                { label: 'New Analysis', icon: Plus,            key: 'new-analysis', color: isDark ? '#4ade80' : '#16a34a', desc: 'Upload & analyze'        },
+                { label: 'Study History',icon: History,         key: 'history',      color: isDark ? '#60a5fa' : '#2563eb', desc: 'Browse all studies'      },
               ].map(({ label, icon: Icon, key, color, desc }) => (
                 <button
                   key={key}
@@ -480,13 +480,13 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
           {/* Recent Studies */}
           <div style={{ ...sharedCard, padding: '20px 20px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: '#818cf8', letterSpacing: 0.8, textTransform: 'uppercase' }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: isDark ? '#818cf8' : '#4f46e5', letterSpacing: 0.8, textTransform: 'uppercase' }}>
                 Recent Studies
               </div>
               {recentJobs.length > 0 && (
                 <button
                   onClick={() => onNavigate('history')}
-                  style={{ fontSize: 11, color: '#818cf8', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}
+                  style={{ fontSize: 11, color: isDark ? '#818cf8' : '#4f46e5', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}
                 >
                   View all →
                 </button>
@@ -510,10 +510,10 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
                     <div style={{
                       width: 8, height: 8, borderRadius: '50%', flexShrink: 0,
                       background: {
-                        completed: '#4ade80', running: '#818cf8',
-                        queued: '#fbbf24', failed: '#f87171',
+                        completed: isDark ? '#4ade80' : '#16a34a', running: isDark ? '#818cf8' : '#4f46e5',
+                        queued: isDark ? '#fbbf24' : '#d97706', failed: isDark ? '#f87171' : '#dc2626',
                       }[j.status] || '#64748b',
-                      boxShadow: j.status === 'running' ? '0 0 6px #818cf8' : 'none',
+                      boxShadow: j.status === 'running' ? `0 0 6px ${isDark ? '#818cf8' : '#4f46e5'}` : 'none',
                     }} />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 12.5, fontWeight: 600, color: textMain, truncate: true }}>
@@ -525,7 +525,7 @@ export default function ProfilePage({ jobs = [], onNavigate }) {
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 3 }}>
                       {j.measurements?.ef_final != null && (
-                        <span style={{ fontSize: 12, fontWeight: 800, color: '#818cf8' }}>
+                        <span style={{ fontSize: 12, fontWeight: 800, color: isDark ? '#818cf8' : '#4f46e5' }}>
                           {j.measurements.ef_final.toFixed(1)}%
                         </span>
                       )}

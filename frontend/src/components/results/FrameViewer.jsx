@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Segmented, Typography } from 'antd'
+import { useTheme } from '../../context/ThemeContext'
 
 const { Text } = Typography
 
@@ -12,6 +13,8 @@ const LEGEND = [
 export default function FrameViewer({ visualizations: viz }) {
   const [frame, setFrame] = useState('ed')
   const [mode,  setMode]  = useState('overlay')
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
 
   const src = mode === 'overlay'
     ? (frame === 'ed' ? viz.ed_overlay  : viz.es_overlay)
@@ -51,7 +54,7 @@ export default function FrameViewer({ visualizations: viz }) {
           {LEGEND.map(l => (
             <div key={l.label} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
               <div style={{ width: 8, height: 8, borderRadius: '50%', background: l.color, flexShrink: 0 }} />
-              <Text style={{ fontSize: 11.5, color: '#6b7280' }}>{l.label}</Text>
+              <Text style={{ fontSize: 11.5, color: isDark ? '#94a3b8' : '#6b7280' }}>{l.label}</Text>
             </div>
           ))}
         </div>

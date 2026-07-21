@@ -94,7 +94,7 @@ function RangeBar({ value, normal, color, isDark }) {
       {/* Range label */}
       <div style={{
         marginTop: 10, display: 'flex', justifyContent: 'space-between',
-        fontSize: 10, color: isDark ? '#475569' : '#94a3b8',
+        fontSize: 10, color: isDark ? '#94a3b8' : '#6b7280',
       }}>
         <span>{normal.abs_min}{''}</span>
         <span style={{ color: isDark ? '#4ade80' : '#16a34a', fontWeight: 600 }}>
@@ -110,12 +110,12 @@ export default function MetricsGrid({ measurements }) {
   const { theme } = useTheme()
   const isDark    = theme === 'dark'
 
-  const cardBg    = isDark ? '#0f172a' : '#ffffff'
-  const border    = isDark ? '#1e293b' : '#e2e8f0'
-  const textSub   = isDark ? '#64748b' : '#94a3b8'
+  const cardBg    = isDark ? '#1e293b' : '#ffffff'
+  const border    = isDark ? '#334155' : '#e2e8f0'
+  const textSub   = isDark ? '#94a3b8' : '#6b7280'
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14, marginBottom: 22 }}>
+    <div className="metrics-grid-container" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14, marginBottom: 22 }}>
       {METRICS.map(m => {
         const val      = measurements[m.key]
         const isNormal = val != null && val >= m.normal.min && val <= m.normal.max
@@ -157,8 +157,8 @@ export default function MetricsGrid({ measurements }) {
               }}>
                 {m.label}
               </span>
-              <Tooltip title={m.hint}>
-                <InfoCircleOutlined style={{ fontSize: 11, color: textSub, cursor: 'pointer' }} />
+              <Tooltip title={m.hint} className="no-print">
+                <InfoCircleOutlined style={{ fontSize: 11, color: textSub, cursor: 'pointer' }} className="no-print" />
               </Tooltip>
             </div>
 
@@ -176,9 +176,9 @@ export default function MetricsGrid({ measurements }) {
               )}
             </div>
 
-            {/* Status badge */}
+            {/* Status badge (Screen only) */}
             {val != null && (
-              <div style={{
+              <div className="no-print" style={{
                 display: 'inline-flex', alignItems: 'center', gap: 5,
                 fontSize: 10.5, fontWeight: 700,
                 padding: '4px 10px', borderRadius: 20,
@@ -200,12 +200,21 @@ export default function MetricsGrid({ measurements }) {
               </div>
             )}
 
-            {/* Range bar */}
-            <RangeBar value={val} normal={m.normal} color={accent} isDark={isDark} />
+            {/* Status text (Print only) */}
+            {val != null && (
+              <div className="print-only" style={{ fontSize: '9pt', fontWeight: 'bold', marginTop: 4, color: isNormal ? '#16a34a' : '#d97706' }}>
+                Status: {isNormal ? 'Normal' : (val < m.normal.min ? 'Below Range' : 'Above Range')}
+              </div>
+            )}
+
+            {/* Range bar (Screen only) */}
+            <div className="no-print">
+              <RangeBar value={val} normal={m.normal} color={accent} isDark={isDark} />
+            </div>
 
             {/* Range text */}
             <div style={{ marginTop: 8, fontSize: 10, color: textSub }}>
-              Reference: <span style={{ fontWeight: 600, color: isDark ? '#94a3b8' : '#64748b' }}>{m.normalText}</span>
+              Reference: <span style={{ fontWeight: 600, color: isDark ? '#e5e7eb' : '#374151' }}>{m.normalText}</span>
             </div>
           </div>
         )

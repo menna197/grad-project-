@@ -60,7 +60,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate('/')}>
             <div className="relative">
               <div className="absolute inset-0 bg-indigo-500 blur-xl opacity-20 rounded-full" />
-              <img src="/logo.png" alt="CardioVision Logo" className="w-11 h-11 relative z-10" />
+              <img src="/logo.png" alt="CardioVision Logo" className="w-[72px] h-[72px] relative z-10" />
             </div>
             <div>
               <h1 className="text-lg font-bold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">
@@ -291,7 +291,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center gap-3 mb-4">
-                <img src="/logo.png" alt="CardioVision" className="w-11 h-11" />
+                <img src="/logo.png" alt="CardioVision" className="w-[72px] h-[72px]" />
                 <span className="text-2xl font-bold text-white">CardioVision</span>
               </div>
               <p className="text-gray-400 mb-2 max-w-md">

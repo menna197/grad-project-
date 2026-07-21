@@ -2,6 +2,8 @@ import { LayoutDashboard, PlusCircle, History, LogOut, User, Loader2, Settings, 
 import { useAuth }     from '../../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 
+import { useTheme } from '../../context/ThemeContext'
+
 const NAV_ITEMS = [
   { key: 'dashboard',    Icon: LayoutDashboard, label: 'Dashboard'    },
   { key: 'new-analysis', Icon: PlusCircle,       label: 'New Analysis' },
@@ -10,8 +12,11 @@ const NAV_ITEMS = [
 ]
 
 export default function AppSidebar({ activeView, onNavigate, jobCount, isAnalyzing, doctor }) {
+  // Sidebar styling uses a fixed premium dark theme gradient to match the Landing Page style.
   const { logout } = useAuth()
   const navigate   = useNavigate()
+  const { theme }  = useTheme()
+  const isDark     = theme === 'dark'
 
   function handleLogout() {
     logout()
@@ -21,20 +26,23 @@ export default function AppSidebar({ activeView, onNavigate, jobCount, isAnalyzi
   return (
     <aside
       className="fixed inset-y-0 left-0 w-60 z-50 flex flex-col shadow-2xl"
-      style={{ background: 'linear-gradient(180deg, #1e1b4b 0%, #0f0e20 50%, #080816 100%)' }}
+      style={{
+        background: isDark ? '#0f172a' : 'linear-gradient(180deg, #1e1b4b 0%, #0f0e20 50%, #080816 100%)',
+        borderRight: isDark ? '1px solid #334155' : 'none',
+      }}
     >
       {/* Logo */}
       <div className="flex-shrink-0 px-5 py-5 border-b border-white/10">
-        <button onClick={() => onNavigate('dashboard')} className="flex items-center gap-3 group w-full">
+        <button onClick={() => onNavigate('dashboard')} className="flex items-center gap-4 group w-full">
           <div className="relative flex-shrink-0">
             <div className="absolute inset-0 bg-indigo-500 blur-lg opacity-30 rounded-full group-hover:opacity-50 transition-opacity duration-300" />
-            <img src="/logo.png" alt="CardioVision" className="w-11 h-11 relative z-10 object-contain" />
+            <img src="/logo.png" alt="CardioVision" className="w-16 h-16 relative z-10 object-contain" />
           </div>
           <div className="leading-tight text-left">
-            <div className="text-sm font-bold bg-gradient-to-r from-indigo-300 to-purple-300 bg-clip-text text-transparent tracking-tight">
+            <div className="text-base font-extrabold bg-gradient-to-r from-indigo-300 to-purple-300 bg-clip-text text-transparent tracking-tight">
               CardioVision
             </div>
-            <div className="text-[10px] text-indigo-300/50 font-medium tracking-[0.15em] uppercase mt-0.5">
+            <div className="text-[11px] text-indigo-300/60 font-semibold tracking-[0.15em] uppercase mt-1">
               Cardiac AI
             </div>
           </div>

@@ -46,6 +46,10 @@ jobs/
 # Generated when running src/main_pipeline.py directly.
 outputs/
 
+# ── Trained model weights ─────────────────────
+# Exceed GitHub's 100MB file limit; hosted externally instead.
+weights/
+
 # ── Environment variables ─────────────────────
 .env
 .env.*

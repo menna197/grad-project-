@@ -9,11 +9,11 @@ export default function PatientsPage({ jobs, onNewAnalysis, onViewPatient }) {
   const { theme } = useTheme()
   const isDark    = theme === 'dark'
 
-  const cardBg     = isDark ? '#0f172a' : '#ffffff'
-  const cardBorder = isDark ? '#1e293b' : '#e2e8f0'
+  const cardBg     = isDark ? '#1e293b' : '#ffffff'
+  const cardBorder = isDark ? '#334155' : '#e2e8f0'
   const cardShadow = isDark ? '0 4px 24px rgba(0,0,0,0.4)' : '0 4px 16px rgba(0,0,0,0.06)'
-  const textMain   = isDark ? '#f1f5f9' : '#0f172a'
-  const textSub    = isDark ? '#64748b' : '#94a3b8'
+  const textMain   = isDark ? '#f1f5f9' : '#111827'
+  const textSub    = isDark ? '#94a3b8' : '#6b7280'
 
   // Group jobs by patient identity
   const patients = useMemo(() => {
@@ -59,7 +59,7 @@ export default function PatientsPage({ jobs, onNewAnalysis, onViewPatient }) {
   if (jobs.length === 0) {
     return (
       <div className="fade-in-up">
-        <PageHeader textMain={textMain} textSub={textSub} count={0} />
+        <PageHeader textMain={textMain} textSub={textSub} count={0} isDark={isDark} />
         <Card bordered={false} style={{ borderRadius: 16, border: `1px solid ${cardBorder}`, background: cardBg }}>
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
@@ -76,7 +76,7 @@ export default function PatientsPage({ jobs, onNewAnalysis, onViewPatient }) {
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '10px 20px', borderRadius: 10,
-                background: 'linear-gradient(135deg,#6366f1,#a855f7)',
+                background: isDark ? 'linear-gradient(135deg,#6366f1,#a855f7)' : 'linear-gradient(135deg,#4f46e5,#7c3aed)',
                 border: 'none', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer',
               }}
             >
@@ -90,14 +90,14 @@ export default function PatientsPage({ jobs, onNewAnalysis, onViewPatient }) {
 
   return (
     <div className="fade-in-up">
-      <PageHeader textMain={textMain} textSub={textSub} count={patients.length} onNewAnalysis={onNewAnalysis} />
+      <PageHeader textMain={textMain} textSub={textSub} count={patients.length} onNewAnalysis={onNewAnalysis} isDark={isDark} />
 
       {/* Summary strip */}
       <div style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
         {[
-          { label: 'Total Patients', value: patients.length, color: '#818cf8', icon: Users },
-          { label: 'Total Studies',  value: jobs.length,     color: '#4ade80', icon: Activity },
-          { label: 'With Results',   value: jobs.filter(j => j.status === 'completed').length, color: '#f472b6', icon: Heart },
+          { label: 'Total Patients', value: patients.length, color: isDark ? '#818cf8' : '#4f46e5', icon: Users },
+          { label: 'Total Studies',  value: jobs.length,     color: isDark ? '#4ade80' : '#16a34a', icon: Activity },
+          { label: 'With Results',   value: jobs.filter(j => j.status === 'completed').length, color: isDark ? '#f472b6' : '#db2777', icon: Heart },
         ].map(({ label, value, color, icon: Icon }) => (
           <div key={label} style={{
             flex: 1, background: cardBg, border: `1px solid ${cardBorder}`,
@@ -133,17 +133,17 @@ export default function PatientsPage({ jobs, onNewAnalysis, onViewPatient }) {
               display: 'block',
               width: '100%',
             }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = '#6366f1'; e.currentTarget.style.boxShadow = `0 8px 32px ${isDark ? 'rgba(99,102,241,0.2)' : 'rgba(99,102,241,0.12)'}` }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = isDark ? '#818cf8' : '#4f46e5'; e.currentTarget.style.boxShadow = `0 8px 32px ${isDark ? 'rgba(99,102,241,0.2)' : 'rgba(99,102,241,0.12)'}` }}
             onMouseLeave={e => { e.currentTarget.style.borderColor = cardBorder; e.currentTarget.style.boxShadow = cardShadow }}
           >
             <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
               {/* Avatar */}
               <div style={{
                 width: 44, height: 44, borderRadius: 12, flexShrink: 0,
-                background: 'linear-gradient(135deg,#6366f1,#a855f7)',
+                background: isDark ? 'linear-gradient(135deg,#6366f1,#a855f7)' : 'linear-gradient(135deg,#4f46e5,#7c3aed)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 17, fontWeight: 800, color: '#fff',
-                boxShadow: '0 4px 12px rgba(99,102,241,0.35)',
+                boxShadow: isDark ? '0 4px 12px rgba(99,102,241,0.35)' : '0 4px 12px rgba(79,70,229,0.3)',
               }}>
                 {p.name !== 'Anonymous' ? p.name.charAt(0).toUpperCase() : '?'}
               </div>
@@ -163,9 +163,9 @@ export default function PatientsPage({ jobs, onNewAnalysis, onViewPatient }) {
             {/* Stats row */}
             <div style={{ display: 'flex', gap: 16, marginTop: 14, paddingTop: 14, borderTop: `1px solid ${cardBorder}` }}>
               <Stat label="Studies"   value={p.total}     color={textSub} textMain={textMain} />
-              <Stat label="Completed" value={p.completed} color="#4ade80" textMain="#4ade80" />
+              <Stat label="Completed" value={p.completed} color={isDark ? '#4ade80' : '#16a34a'} textMain={isDark ? '#4ade80' : '#16a34a'} />
               {p.avgEF && (
-                <Stat label="Avg EF" value={`${p.avgEF}%`} color="#818cf8" textMain="#818cf8" />
+                <Stat label="Avg EF" value={`${p.avgEF}%`} color={isDark ? '#818cf8' : '#4f46e5'} textMain={isDark ? '#818cf8' : '#4f46e5'} />
               )}
               {p.lastDiag && (
                 <div style={{ marginLeft: 'auto', marginTop: -2 }}>
@@ -189,7 +189,7 @@ export default function PatientsPage({ jobs, onNewAnalysis, onViewPatient }) {
   )
 }
 
-function PageHeader({ textMain, textSub, count, onNewAnalysis }) {
+function PageHeader({ textMain, textSub, count, onNewAnalysis, isDark }) {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20 }}>
       <div>
@@ -202,9 +202,9 @@ function PageHeader({ textMain, textSub, count, onNewAnalysis }) {
           style={{
             display: 'flex', alignItems: 'center', gap: 6,
             padding: '9px 18px', borderRadius: 10,
-            background: 'linear-gradient(135deg,#6366f1,#a855f7)',
+            background: isDark ? 'linear-gradient(135deg,#6366f1,#a855f7)' : 'linear-gradient(135deg,#4f46e5,#7c3aed)',
             border: 'none', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer',
-            boxShadow: '0 4px 16px rgba(99,102,241,0.35)',
+            boxShadow: isDark ? '0 4px 16px rgba(99,102,241,0.35)' : '0 4px 16px rgba(79,70,229,0.3)',
           }}
         >
           <PlusOutlined /> New Analysis

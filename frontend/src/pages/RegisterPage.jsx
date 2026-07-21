@@ -128,7 +128,11 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Background blobs */}
+      <div className="absolute top-20 left-10 w-72 h-72 bg-indigo-300 dark:bg-indigo-900 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-3xl opacity-20 animate-pulse" />
+      <div className="absolute bottom-20 right-10 w-72 h-72 bg-purple-300 dark:bg-purple-900 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-3xl opacity-20 animate-pulse" style={{ animationDelay: '1s' }} />
+
       {/* Theme toggle */}
       <button
         onClick={toggleTheme}
@@ -140,87 +144,92 @@ export default function RegisterPage() {
           : <Moon className="w-5 h-5 text-indigo-600" />}
       </button>
 
-      <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl max-w-md w-full border border-gray-100 dark:border-gray-700 my-8">
+      <div className="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-xl max-w-[640px] w-full border border-gray-100 dark:border-gray-700 my-6 sm:my-8 relative z-10">
         {/* Logo & title */}
-        <div className="text-center mb-6">
-          <img src="/logo.png" alt="CardioVision" className="mx-auto w-16 h-16 mb-3" />
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-1">Create Your Account</h2>
+        <div className="text-center mb-4">
+          <div className="relative inline-block">
+            <div className="absolute inset-0 bg-indigo-500 blur-2xl opacity-20 rounded-full" />
+            <img src="/logo.png" alt="CardioVision" className="mx-auto w-[88px] h-[88px] mb-2 relative z-10" />
+          </div>
+          <h2 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent mb-1">Create Your Account</h2>
           <p className="text-gray-600 dark:text-gray-300 text-sm">Join CardioVision as a medical professional</p>
         </div>
 
         {/* Security notice */}
-        <div className="mb-5 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-700 rounded-lg p-3">
+        <div className="mb-4 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-700 rounded-lg p-2.5">
           <p className="text-xs text-blue-800 dark:text-blue-300">
             🔒 <strong>Secure:</strong> Passwords are hashed with bcrypt and never stored in plain text.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Full name */}
-          <Field label="Full Name *" error={errors.full_name}>
-            <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input name="full_name" value={form.full_name} onChange={handleChange} placeholder="Dr. Ahmed Hassan"
-                className={inputCls(errors.full_name)} />
-            </div>
-          </Field>
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
+            {/* Full name */}
+            <Field label="Full Name *" error={errors.full_name}>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input name="full_name" value={form.full_name} onChange={handleChange} placeholder="Dr. Ahmed Hassan"
+                  className={inputCls(errors.full_name)} />
+              </div>
+            </Field>
 
-          {/* License number */}
-          <Field label="License Number *" error={errors.license_number}>
-            <div className="relative">
-              <IdCard className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input name="license_number" value={form.license_number} onChange={handleChange} placeholder="e.g. MD-2024-00123"
-                className={inputCls(errors.license_number)} />
-            </div>
-          </Field>
+            {/* License number */}
+            <Field label="License Number *" error={errors.license_number}>
+              <div className="relative">
+                <IdCard className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input name="license_number" value={form.license_number} onChange={handleChange} placeholder="e.g. MD-2024-00123"
+                  className={inputCls(errors.license_number)} />
+              </div>
+            </Field>
 
-          {/* Email */}
-          <Field label="Email Address *" error={errors.email}>
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="doctor@hospital.com"
-                className={inputCls(errors.email)} />
-            </div>
-          </Field>
+            {/* Email */}
+            <Field label="Email Address *" error={errors.email}>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="doctor@hospital.com"
+                  className={inputCls(errors.email)} />
+              </div>
+            </Field>
 
-          {/* Specialty */}
-          <Field label="Specialty">
-            <div className="relative">
-              <Stethoscope className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <select name="specialty" value={form.specialty} onChange={handleChange}
-                className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none appearance-none">
-                <option value="">Select specialty (optional)</option>
-                {SPECIALTIES.map(s => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </div>
-          </Field>
+            {/* Specialty */}
+            <Field label="Specialty">
+              <div className="relative">
+                <Stethoscope className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <select name="specialty" value={form.specialty} onChange={handleChange}
+                  className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none appearance-none">
+                  <option value="">Select specialty (optional)</option>
+                  {SPECIALTIES.map(s => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </div>
+            </Field>
 
-          {/* Password */}
-          <Field label="Password *" error={errors.password}>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input type={showPassword ? 'text' : 'password'} name="password" value={form.password} onChange={handleChange} placeholder="••••••••"
-                className={inputCls(errors.password) + ' pr-12'} />
-              <button type="button" onClick={() => setShowPassword(v => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition">
-                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-              </button>
-            </div>
-            <StrengthBar />
-          </Field>
+            {/* Password */}
+            <Field label="Password *" error={errors.password}>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input type={showPassword ? 'text' : 'password'} name="password" value={form.password} onChange={handleChange} placeholder="••••••••"
+                  className={inputCls(errors.password) + ' pr-12'} />
+                <button type="button" onClick={() => setShowPassword(v => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition">
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+              <StrengthBar />
+            </Field>
 
-          {/* Confirm password */}
-          <Field label="Confirm Password *" error={errors.confirmPassword}>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-              <input type={showConfirm ? 'text' : 'password'} name="confirmPassword" value={form.confirmPassword} onChange={handleChange} placeholder="••••••••"
-                className={inputCls(errors.confirmPassword) + ' pr-12'} />
-              <button type="button" onClick={() => setShowConfirm(v => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition">
-                {showConfirm ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-              </button>
-            </div>
-          </Field>
+            {/* Confirm password */}
+            <Field label="Confirm Password *" error={errors.confirmPassword}>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input type={showConfirm ? 'text' : 'password'} name="confirmPassword" value={form.confirmPassword} onChange={handleChange} placeholder="••••••••"
+                  className={inputCls(errors.confirmPassword) + ' pr-12'} />
+                <button type="button" onClick={() => setShowConfirm(v => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition">
+                  {showConfirm ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+            </Field>
+          </div>
 
           {/* Submit error */}
           {errors.submit && (
@@ -231,14 +240,14 @@ export default function RegisterPage() {
           )}
 
           <button type="submit" disabled={loading}
-            className="w-full bg-indigo-600 dark:bg-indigo-500 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 dark:hover:bg-indigo-600 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed mt-2">
+            className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-2.5 rounded-xl font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 hover:-translate-y-0.5 flex items-center justify-center gap-2 mt-1">
             {loading
               ? <><span className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" /> Creating Account…</>
               : 'Create Account'}
           </button>
         </form>
 
-        <div className="mt-6 text-center space-y-2">
+        <div className="mt-4 text-center space-y-1.5">
           <p className="text-gray-600 dark:text-gray-300 text-sm">
             Already have an account?{' '}
             <Link to="/login" className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">Sign In</Link>
@@ -246,7 +255,7 @@ export default function RegisterPage() {
           <Link to="/" className="block text-xs text-gray-400 hover:text-indigo-500 transition">← Back to home</Link>
         </div>
 
-        <p className="mt-4 text-xs text-gray-400 dark:text-gray-500 text-center">
+        <p className="mt-3 text-xs text-gray-400 dark:text-gray-500 text-center">
           By creating an account, you agree to our Terms of Service and Privacy Policy.
         </p>
       </div>
@@ -258,7 +267,7 @@ export default function RegisterPage() {
 function Field({ label, error, children }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">{label}</label>
+      <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">{label}</label>
       {children}
       {error && (
         <p className="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
@@ -270,7 +279,7 @@ function Field({ label, error, children }) {
 }
 
 function inputCls(hasError) {
-  return `w-full pl-10 py-3 rounded-lg border ${
+  return `w-full pl-10 py-2.5 rounded-lg border ${
     hasError ? 'border-red-300 dark:border-red-600' : 'border-gray-300 dark:border-gray-600'
   } focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100`
 }

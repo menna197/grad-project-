@@ -8,10 +8,10 @@ const { Text, Title } = Typography
 export default function HistoryPage({ jobs, onViewJob, onNewAnalysis }) {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
-  const textMain = isDark ? '#f9fafb' : '#111827'
-  const textSub  = isDark ? '#9ca3af' : '#6b7280'
-  const cardBg   = isDark ? '#1f2937' : '#ffffff'
-  const cardBorder = isDark ? '#374151' : '#f0f0f0'
+  const textMain = isDark ? '#f1f5f9' : '#111827'
+  const textSub  = isDark ? '#94a3b8' : '#6b7280'
+  const cardBg   = isDark ? '#1e293b' : '#ffffff'
+  const cardBorder = isDark ? '#334155' : '#e2e8f0'
 
   const sorted = [...jobs].sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
 
@@ -55,7 +55,7 @@ export default function HistoryPage({ jobs, onViewJob, onNewAnalysis }) {
       width: '11%',
       align: 'right',
       render: (_, r) => r.measurements?.ef_final != null
-        ? <span style={{ fontWeight: 800, color: '#6366f1', fontSize: 15 }}>{r.measurements.ef_final.toFixed(1)}%</span>
+        ? <span style={{ fontWeight: 800, color: isDark ? '#818cf8' : '#4f46e5', fontSize: 15 }}>{r.measurements.ef_final.toFixed(1)}%</span>
         : <Text type="secondary">—</Text>,
     },
     {
@@ -99,7 +99,7 @@ export default function HistoryPage({ jobs, onViewJob, onNewAnalysis }) {
         </div>
         {onNewAnalysis && (
           <Button type="primary" icon={<PlusOutlined />} onClick={onNewAnalysis}
-            style={{ borderRadius: 8, fontWeight: 600, background: 'linear-gradient(135deg,#6366f1,#a855f7)', border: 'none' }}>
+            style={{ borderRadius: 8, fontWeight: 600, background: isDark ? 'linear-gradient(135deg,#6366f1,#a855f7)' : 'linear-gradient(135deg,#4f46e5,#7c3aed)', border: 'none' }}>
             New Analysis
           </Button>
         )}

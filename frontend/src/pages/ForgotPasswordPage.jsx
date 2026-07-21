@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
         <div className="text-center mb-8">
           <div className="relative inline-block">
             <div className="absolute inset-0 bg-indigo-500 blur-2xl opacity-20 rounded-full" />
-            <img src="/logo.png" alt="CardioVision" className="mx-auto w-16 h-16 mb-4 relative z-10 object-contain" />
+            <img src="/logo.png" alt="CardioVision" className="mx-auto w-[72px] h-[72px] mb-4 relative z-10 object-contain" />
           </div>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent mb-2">
             {success ? 'Check your email' : 'Forgot password?'}

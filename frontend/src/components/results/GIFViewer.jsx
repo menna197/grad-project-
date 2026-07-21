@@ -6,6 +6,7 @@ const { Text } = Typography
 export default function GIFViewer({ visualizations: viz }) {
   const [tab, setTab] = useState('overlay')
   const src = tab === 'overlay' ? viz.overlay_gif : viz.original_gif
+  // Rendered inside media-dark-bg which has a dark ultrasound container styling.
 
   return (
     <div>
@@ -23,7 +24,7 @@ export default function GIFViewer({ visualizations: viz }) {
       </div>
       <div className="media-dark-bg">
         <img src={src} alt="Cardiac cycle animation" className="gif-frame" />
-        <div style={{ color: '#4b5563', fontSize: 11, marginTop: 8, textAlign: 'center' }}>
+        <div style={{ color: '#94a3b8', fontSize: 11, marginTop: 8, textAlign: 'center' }}>
           Full cardiac cycle · {tab === 'overlay' ? 'Segmentation overlay' : 'Raw ultrasound'}
         </div>
       </div>

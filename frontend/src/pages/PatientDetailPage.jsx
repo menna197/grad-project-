@@ -9,12 +9,12 @@ export default function PatientDetailPage({ patient, jobs, onBack, onViewJob }) 
   const { theme } = useTheme()
   const isDark    = theme === 'dark'
 
-  const cardBg     = isDark ? '#0f172a' : '#ffffff'
-  const cardBorder = isDark ? '#1e293b' : '#e2e8f0'
+  const cardBg     = isDark ? '#1e293b' : '#ffffff'
+  const cardBorder = isDark ? '#334155' : '#e2e8f0'
   const cardShadow = isDark ? '0 4px 24px rgba(0,0,0,0.4)' : '0 4px 16px rgba(0,0,0,0.06)'
-  const textMain   = isDark ? '#f1f5f9' : '#0f172a'
-  const textSub    = isDark ? '#64748b' : '#94a3b8'
-  const rowHover   = isDark ? 'rgba(99,102,241,0.07)' : '#f8f7ff'
+  const textMain   = isDark ? '#f1f5f9' : '#111827'
+  const textSub    = isDark ? '#94a3b8' : '#6b7280'
+  const rowHover   = isDark ? 'rgba(99,102,241,0.07)' : '#f8fafc'
 
   // Filter jobs belonging to this patient
   const patientJobs = useMemo(() => {
@@ -55,7 +55,7 @@ export default function PatientDetailPage({ patient, jobs, onBack, onViewJob }) 
             color: textSub, fontWeight: 600, fontSize: 13, cursor: 'pointer',
             transition: 'all 0.15s',
           }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = '#6366f1'; e.currentTarget.style.color = '#6366f1' }}
+          onMouseEnter={e => { e.currentTarget.style.borderColor = isDark ? '#818cf8' : '#4f46e5'; e.currentTarget.style.color = isDark ? '#818cf8' : '#4f46e5' }}
           onMouseLeave={e => { e.currentTarget.style.borderColor = cardBorder; e.currentTarget.style.color = textSub }}
         >
           <ArrowLeftOutlined style={{ fontSize: 11 }} /> Back to Patients
@@ -74,10 +74,10 @@ export default function PatientDetailPage({ patient, jobs, onBack, onViewJob }) 
       {/* Summary stats */}
       <div style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
         {[
-          { label: 'Total Studies',   value: patientJobs.length,  color: '#818cf8', icon: Activity  },
-          { label: 'Completed',       value: completed.length,    color: '#4ade80', icon: CheckCircle },
-          { label: 'Avg EF',          value: avgEF ? `${avgEF}%` : '—', color: '#f472b6', icon: Heart },
-          { label: 'EF Range',        value: minEF ? `${minEF}–${maxEF}%` : '—', color: '#fb923c', icon: Activity },
+          { label: 'Total Studies',   value: patientJobs.length,  color: isDark ? '#818cf8' : '#4f46e5', icon: Activity  },
+          { label: 'Completed',       value: completed.length,    color: isDark ? '#4ade80' : '#16a34a', icon: CheckCircle },
+          { label: 'Avg EF',          value: avgEF ? `${avgEF}%` : '—', color: isDark ? '#f472b6' : '#db2777', icon: Heart },
+          { label: 'EF Range',        value: minEF ? `${minEF}–${maxEF}%` : '—', color: isDark ? '#fb923c' : '#d97706', icon: Activity },
         ].map(({ label, value, color, icon: Icon }) => (
           <div key={label} style={{
             flex: 1, background: cardBg, border: `1px solid ${cardBorder}`,
@@ -96,10 +96,10 @@ export default function PatientDetailPage({ patient, jobs, onBack, onViewJob }) 
         {lastDiag && (
           <div style={{
             background: cardBg, border: `1px solid ${cardBorder}`,
-            borderTop: `3px solid #a78bfa`, borderRadius: 12, padding: '16px 20px',
+            borderTop: `3px solid ${isDark ? '#c084fc' : '#7c3aed'}`, borderRadius: 12, padding: '16px 20px',
             boxShadow: cardShadow, minWidth: 130,
           }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase', color: '#a78bfa', marginBottom: 8 }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase', color: isDark ? '#c084fc' : '#7c3aed', marginBottom: 8 }}>
               Latest Dx
             </div>
             <Tag color={diagTagColor(lastDiag)} style={{ fontSize: 12, fontWeight: 600, borderRadius: 20, padding: '2px 10px' }}>
@@ -121,10 +121,10 @@ export default function PatientDetailPage({ patient, jobs, onBack, onViewJob }) 
         bodyStyle={{ padding: 0 }}
         title={
           <div style={{ padding: '14px 20px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Activity size={14} color="#6366f1" />
+            <Activity size={14} color={isDark ? '#818cf8' : '#4f46e5'} />
             <span style={{ fontSize: 13, fontWeight: 700, color: textMain }}>All Studies</span>
             <span style={{
-              fontSize: 11, fontWeight: 700, color: '#fff', background: '#6366f1',
+              fontSize: 11, fontWeight: 700, color: '#fff', background: isDark ? '#818cf8' : '#4f46e5',
               borderRadius: 20, padding: '1px 8px', marginLeft: 4,
             }}>
               {patientJobs.length}
@@ -162,9 +162,9 @@ export default function PatientDetailPage({ patient, jobs, onBack, onViewJob }) 
                   {/* Index bubble */}
                   <div style={{
                     width: 30, height: 30, borderRadius: 8, flexShrink: 0,
-                    background: isDark ? 'rgba(99,102,241,0.15)' : '#ede9fe',
+                    background: isDark ? 'rgba(129,140,248,0.15)' : '#e0e7ff',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 12, fontWeight: 800, color: '#6366f1',
+                    fontSize: 12, fontWeight: 800, color: isDark ? '#818cf8' : '#4f46e5',
                   }}>
                     {patientJobs.length - idx}
                   </div>
@@ -183,7 +183,7 @@ export default function PatientDetailPage({ patient, jobs, onBack, onViewJob }) 
                   {/* EF value */}
                   {ef != null ? (
                     <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: 20, fontWeight: 900, color: '#6366f1', lineHeight: 1 }}>
+                      <div style={{ fontSize: 20, fontWeight: 900, color: isDark ? '#818cf8' : '#4f46e5', lineHeight: 1 }}>
                         {ef.toFixed(1)}%
                       </div>
                       <div style={{ fontSize: 10, color: textSub, marginTop: 1 }}>EF</div>

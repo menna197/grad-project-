@@ -39,11 +39,11 @@ function EFTrendChart({ jobs, isDark }) {
       }))
   }, [jobs])
 
-  const gridColor   = isDark ? '#374151' : '#e5e7eb'
-  const axisColor   = isDark ? '#6b7280' : '#9ca3af'
-  const tooltipBg   = isDark ? '#1f2937' : '#ffffff'
-  const tooltipBorder = isDark ? '#374151' : '#e5e7eb'
-  const lineColor   = '#6366f1'
+  const gridColor   = isDark ? '#334155' : '#e2e8f0'
+  const axisColor   = isDark ? '#94a3b8' : '#9ca3af'
+  const tooltipBg   = isDark ? '#1e293b' : '#ffffff'
+  const tooltipBorder = isDark ? '#334155' : '#e2e8f0'
+  const lineColor   = isDark ? '#818cf8' : '#4f46e5'
 
   if (data.length === 0) {
     return (
@@ -116,8 +116,8 @@ function AlertsPanel({ jobs, isDark, onViewJob }) {
     <div>
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <AlertOutlined style={{ color: critical.length > 0 ? '#ef4444' : '#9ca3af', fontSize: 14 }} />
-          <span className="text-sm font-semibold" style={{ color: isDark ? '#f9fafb' : '#111827' }}>
+          <AlertOutlined style={{ color: critical.length > 0 ? (isDark ? '#f87171' : '#dc2626') : '#9ca3af', fontSize: 14 }} />
+          <span className="text-sm font-semibold" style={{ color: isDark ? '#f1f5f9' : '#111827' }}>
             Critical Alerts
           </span>
         </div>
@@ -167,7 +167,7 @@ function ModelHealth({ isDark }) {
     <div>
       <div className="flex items-center gap-2 mb-3">
         <Cpu className="w-3.5 h-3.5 text-indigo-400" />
-        <span className="text-sm font-semibold" style={{ color: isDark ? '#f9fafb' : '#111827' }}>
+        <span className="text-sm font-semibold" style={{ color: isDark ? '#f1f5f9' : '#111827' }}>
           Model Health
         </span>
       </div>
@@ -175,8 +175,8 @@ function ModelHealth({ isDark }) {
         {models.map(m => (
           <li key={m.name} className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <div className="text-xs font-medium truncate" style={{ color: isDark ? '#e5e7eb' : '#374151' }}>{m.name}</div>
-              <div className="text-[11px]" style={{ color: isDark ? '#6b7280' : '#9ca3af' }}>{m.acc}</div>
+              <div className="text-xs font-medium truncate" style={{ color: isDark ? '#f1f5f9' : '#374151' }}>{m.name}</div>
+              <div className="text-[11px]" style={{ color: isDark ? '#94a3b8' : '#9ca3af' }}>{m.acc}</div>
             </div>
             <span className={`text-[11px] px-2 py-0.5 rounded-full font-semibold flex-shrink-0 ${
               m.status === 'OK'
@@ -219,7 +219,7 @@ function ActivityFeed({ jobs, isDark, onViewJob }) {
     <div>
       <div className="flex items-center gap-2 mb-3">
         <Clock className="w-3.5 h-3.5 text-indigo-400" />
-        <span className="text-sm font-semibold" style={{ color: isDark ? '#f9fafb' : '#111827' }}>
+        <span className="text-sm font-semibold" style={{ color: isDark ? '#f1f5f9' : '#111827' }}>
           Recent Activity
         </span>
       </div>
@@ -232,10 +232,10 @@ function ActivityFeed({ jobs, isDark, onViewJob }) {
               <span className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 ${statusDot[it.status] || 'bg-gray-400'}`} />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-xs font-medium truncate" style={{ color: isDark ? '#e5e7eb' : '#374151' }}>
+                  <span className="text-xs truncate" style={{ color: isDark ? '#f1f5f9' : '#374151' }}>
                     {it.name}
                   </span>
-                  <span className="text-[11px] flex-shrink-0" style={{ color: isDark ? '#6b7280' : '#9ca3af' }}>{it.time}</span>
+                  <span className="text-[11px] flex-shrink-0" style={{ color: isDark ? '#94a3b8' : '#9ca3af' }}>{it.time}</span>
                 </div>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <Tag
@@ -245,7 +245,7 @@ function ActivityFeed({ jobs, isDark, onViewJob }) {
                     {it.status}
                   </Tag>
                   {it.ef != null && (
-                    <span className="text-[11px] font-bold" style={{ color: '#6366f1' }}>{it.ef.toFixed(1)}%</span>
+                    <span className="text-[11px] font-bold" style={{ color: isDark ? '#818cf8' : '#4f46e5' }}>{it.ef.toFixed(1)}%</span>
                   )}
                   {it.status === 'completed' && (
                     <button onClick={() => onViewJob(it.id)} className="text-[11px] text-indigo-500 hover:underline ml-auto">Report →</button>
@@ -287,41 +287,41 @@ export default function Dashboard({ jobs, onNewAnalysis, onViewJob }) {
     {
       label: 'Total Analyses', key: 'total',
       icon: <BarChartOutlined />,
-      color: '#6366f1',
-      bgLight: 'linear-gradient(135deg,#ede9fe,#ddd6fe)',
-      bgDark:  'linear-gradient(135deg,rgba(99,102,241,0.2),rgba(99,102,241,0.1))',
-      borderLight: '#c4b5fd', borderDark: 'rgba(99,102,241,0.3)',
+      color: isDark ? '#818cf8' : '#4f46e5',
+      bgLight: 'linear-gradient(135deg,#e0e7ff,#f3e8ff)',
+      bgDark:  'rgba(129,140,248,0.15)',
+      borderLight: '#c7d2fe', borderDark: 'rgba(129,140,248,0.25)',
     },
     {
       label: 'Completed', key: 'completed',
       icon: <CheckCircleOutlined />,
-      color: '#22c55e',
-      bgLight: 'linear-gradient(135deg,#dcfce7,#bbf7d0)',
-      bgDark:  'linear-gradient(135deg,rgba(34,197,94,0.2),rgba(34,197,94,0.1))',
-      borderLight: '#86efac', borderDark: 'rgba(34,197,94,0.3)',
+      color: isDark ? '#4ade80' : '#16a34a',
+      bgLight: 'linear-gradient(135deg,#dcfce7,#f0fdf4)',
+      bgDark:  'rgba(74,222,128,0.15)',
+      borderLight: '#bbf7d0', borderDark: 'rgba(74,222,128,0.25)',
     },
     {
       label: 'In Progress', key: 'running',
       icon: <SyncOutlined spin={counts.running > 0} />,
-      color: '#f59e0b',
-      bgLight: 'linear-gradient(135deg,#fef3c7,#fde68a)',
-      bgDark:  'linear-gradient(135deg,rgba(245,158,11,0.2),rgba(245,158,11,0.1))',
-      borderLight: '#fcd34d', borderDark: 'rgba(245,158,11,0.3)',
+      color: isDark ? '#fbbf24' : '#d97706',
+      bgLight: 'linear-gradient(135deg,#fef3c7,#fffbeb)',
+      bgDark:  'rgba(251,191,36,0.15)',
+      borderLight: '#fde68a', borderDark: 'rgba(251,191,36,0.25)',
     },
     {
       label: 'Failed', key: 'failed',
       icon: <WarningOutlined />,
-      color: '#ef4444',
-      bgLight: 'linear-gradient(135deg,#fee2e2,#fecaca)',
-      bgDark:  'linear-gradient(135deg,rgba(239,68,68,0.2),rgba(239,68,68,0.1))',
-      borderLight: '#fca5a5', borderDark: 'rgba(239,68,68,0.3)',
+      color: isDark ? '#f87171' : '#dc2626',
+      bgLight: 'linear-gradient(135deg,#fee2e2,#fef2f2)',
+      bgDark:  'rgba(248,113,113,0.15)',
+      borderLight: '#fecaca', borderDark: 'rgba(248,113,113,0.25)',
     },
   ]
 
-  const cardBg     = isDark ? '#1f2937' : '#ffffff'
-  const cardBorder = isDark ? '#374151' : '#f0f0f0'
-  const textMain   = isDark ? '#f9fafb' : '#111827'
-  const textSub    = isDark ? '#9ca3af' : '#6b7280'
+  const cardBg     = isDark ? '#1e293b' : '#ffffff'
+  const cardBorder = isDark ? '#334155' : '#e2e8f0'
+  const textMain   = isDark ? '#f1f5f9' : '#111827'
+  const textSub    = isDark ? '#94a3b8' : '#6b7280'
 
   // ── Table columns ────────────────────────────────────────────────────────
   const columns = [
@@ -344,7 +344,7 @@ export default function Dashboard({ jobs, onNewAnalysis, onViewJob }) {
       title: 'EF',
       align: 'right',
       render: (_, r) => r.measurements?.ef_final != null
-        ? <span style={{ fontWeight: 800, color: '#6366f1', fontSize: 15 }}>{r.measurements.ef_final.toFixed(1)}%</span>
+        ? <span style={{ fontWeight: 800, color: isDark ? '#818cf8' : '#4f46e5', fontSize: 15 }}>{r.measurements.ef_final.toFixed(1)}%</span>
         : <Text type="secondary">—</Text>,
     },
     {
@@ -428,12 +428,12 @@ export default function Dashboard({ jobs, onNewAnalysis, onViewJob }) {
             title={
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Activity style={{ width: 14, height: 14, color: '#6366f1' }} />
+                  <Activity style={{ width: 14, height: 14, color: isDark ? '#818cf8' : '#4f46e5' }} />
                   <span style={{ fontSize: 13, fontWeight: 700, color: textMain }}>EF Trend</span>
                 </div>
                 {avgEF && (
                   <div style={{ fontSize: 12, color: textSub }}>
-                    Avg: <span style={{ fontWeight: 700, color: '#6366f1' }}>{avgEF}%</span>
+                    Avg: <span style={{ fontWeight: 700, color: isDark ? '#818cf8' : '#4f46e5' }}>{avgEF}%</span>
                   </div>
                 )}
               </div>
@@ -547,7 +547,7 @@ export default function Dashboard({ jobs, onNewAnalysis, onViewJob }) {
         <div style={{
           background: isDark
             ? 'linear-gradient(135deg, #1e1b4b 0%, #0f0e20 50%, #140f2e 100%)'
-            : 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%)',
+            : 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%)',
           padding: '28px 32px',
           position: 'relative',
           overflow: 'hidden',
@@ -628,9 +628,9 @@ export default function Dashboard({ jobs, onNewAnalysis, onViewJob }) {
           ].map(t => (
             <span key={t.label} style={{
               fontSize: 11, fontWeight: 700, padding: '4px 12px', borderRadius: 20,
-              background: isDark ? `${t.color}15` : `${t.color}15`,
+              background: isDark ? `${t.color}15` : `${t.color}10`,
               border: `1px solid ${t.color}35`,
-              color: isDark ? t.color : '#5b21b6',
+              color: isDark ? t.color : '#4338ca',
             }}>
               {t.label}
             </span>

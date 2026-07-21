@@ -14,7 +14,7 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: #f0f2f5;
+  background-color: #f8fafc;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* Smooth dark/light transition on the body itself */
@@ -23,8 +23,8 @@ body {
 
 /* Dark mode body background — selector works because .dark is on <html> */
 .dark body {
-  background-color: #030712;
-  color: #f9fafb;
+  background-color: #0f172a;
+  color: #f1f5f9;
 }
 
 /* Global smooth colour transitions for all elements — keeps dark mode toggle fluid */
@@ -52,8 +52,8 @@ input:-webkit-autofill:focus {
 .dark input:-webkit-autofill,
 .dark input:-webkit-autofill:hover,
 .dark input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 30px #374151 inset !important;
-  -webkit-text-fill-color: #f3f4f6 !important;
+  -webkit-box-shadow: 0 0 0 30px #1e293b inset !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
   transition: background-color 5000s ease-in-out 0s;
 }
 
@@ -73,6 +73,10 @@ input:-webkit-autofill:focus {
 .ant-menu-dark .ant-menu-item-selected { background: rgba(22,119,255,0.2) !important; }
 .ant-menu-dark .ant-menu-item:hover { background: rgba(255,255,255,0.07) !important; }
 
+.dark .ant-layout-sider { background: #0f172a !important; border-right: 1px solid #334155 !important; }
+.dark .ant-menu { background: #0f172a !important; }
+.dark .ant-menu-item-selected { background: #1e293b !important; }
+
 /* Table header — light mode */
 .ant-table-thead > tr > th {
   font-size: 11px !important;
@@ -80,16 +84,16 @@ input:-webkit-autofill:focus {
   text-transform: uppercase !important;
   letter-spacing: 0.6px !important;
   color: #9ca3af !important;
-  background: #fafbff !important;
+  background: #f8fafc !important;
 }
 /* Table header — dark mode */
 .dark .ant-table-thead > tr > th {
-  background: #111827 !important;
-  color: #6b7280 !important;
-  border-bottom-color: #374151 !important;
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+  border-bottom-color: #334155 !important;
 }
 .dark .ant-table-tbody > tr > td {
-  border-bottom-color: #1f2937 !important;
+  border-bottom-color: #334155 !important;
 }
 .dark .ant-table-tbody > tr:hover > td {
   background: rgba(99,102,241,0.06) !important;
@@ -186,7 +190,7 @@ input:-webkit-autofill:focus {
   width: 2px;
   min-height: 16px;
   flex: 1;
-  background: #e8ecf4;
+  background: #e2e8f0;
   margin: 3px 0;
   border-radius: 2px;
   transition: background 0.4s ease;
@@ -198,10 +202,10 @@ input:-webkit-autofill:focus {
   font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
   font-size: 12px;
   color: #9ca3af;
-  background: #f4f6fb;
+  background: #f8fafc;
   padding: 1px 7px;
   border-radius: 4px;
-  border: 1px solid #e8ecf4;
+  border: 1px solid #e2e8f0;
 }
 
 /* Normal range bar */
@@ -266,4 +270,416 @@ input:-webkit-autofill:focus {
   border: 1px solid #f0f0f0;
   border-top: 3px solid #d9d9d9;
   border-radius: 8px;
+}
+/* ── Screen: hide print-only medical report block ────────────────────────────── */
+.medical-print-report { display: none !important; }
+
+/* ── Print: show medical report, hide all web UI ─────────────────────────────── */
+@media print {
+  /* ① Page Setup: A4 Portrait, tight margins to guarantee single A4 page fit */
+  @page {
+    size: A4 portrait;
+    margin: 1.1cm 1.2cm 1.1cm 1.2cm;
+  }
+
+  /* ② Reset general elements to strict high-contrast light background with modern sans-serif */
+  *, *::before, *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-sizing: border-box !important;
+  }
+
+  html, body, #root, main, .ant-layout, .ant-layout-content {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 9pt !important;
+    line-height: 1.4 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* ③ Hide all interactive/navigation/redundant web elements */
+  aside,
+  header,
+  .screen-only,
+  .no-print,
+  .ant-btn,
+  .ant-segmented,
+  .ant-tooltip,
+  .ant-tag,
+  .ant-badge,
+  .ant-card,
+  .ant-table,
+  .metric-card,
+  .diag-banner,
+  .metrics-grid-container,
+  .media-dark-bg,
+  .job-id-code,
+  .step-connector-line {
+    display: none !important;
+  }
+
+  /* Remove sidebar offsets */
+  .ml-60 {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Show and style the medical report block */
+  .medical-print-report {
+    display: block !important;
+    width: 100% !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+
+  /* Branded Header styling */
+  .mpr-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-bottom: 2px solid #2c3e50 !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  .mpr-header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  .mpr-logo-icon {
+    font-size: 20pt !important;
+    color: #e74c3c !important;
+    font-weight: bold !important;
+  }
+  .mpr-brand-text {
+    font-size: 13pt !important;
+    font-weight: 800 !important;
+    color: #2c3e50 !important;
+    letter-spacing: -0.3px !important;
+  }
+  .mpr-header-center {
+    text-align: center !important;
+  }
+  .mpr-facility-name {
+    font-size: 10.5pt !important;
+    font-weight: 700 !important;
+    color: #2c3e50 !important;
+    letter-spacing: 0.2px !important;
+  }
+  .mpr-report-title {
+    font-size: 9pt !important;
+    font-weight: 800 !important;
+    color: #475569 !important;
+    margin-top: 1px !important;
+    letter-spacing: 0.5px !important;
+  }
+  .mpr-header-right {
+    text-align: right !important;
+    font-size: 8pt !important;
+    color: #475569 !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Demographic patient block */
+  .mpr-patient-block {
+    background-color: #f8fafc !important;
+    border: 1.5px solid #e2e8f0 !important;
+    padding: 6px 12px !important;
+    margin-bottom: 10px !important;
+    border-radius: 6px !important;
+  }
+  .mpr-patient-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4px 16px !important;
+  }
+  .mpr-patient-cell {
+    font-size: 8.5pt !important;
+    color: #0f172a !important;
+  }
+  .mpr-cell-label {
+    font-weight: 700 !important;
+    color: #475569 !important;
+    margin-right: 6px !important;
+  }
+  .mpr-cell-val {
+    color: #0f172a !important;
+  }
+
+  /* Executive dashboard findings */
+  .mpr-dashboard {
+    display: flex !important;
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  .mpr-ef-card {
+    width: 25% !important;
+    border: 1.5px solid #e2e8f0 !important;
+    background: #f8fafc !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .mpr-ef-title {
+    font-size: 8pt !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.3px !important;
+  }
+  .mpr-ef-value {
+    font-size: 32pt !important;
+    font-weight: 900 !important;
+    color: #2c3e50 !important;
+    margin: 2px 0 !important;
+    line-height: 1.1 !important;
+  }
+  .mpr-ef-unit {
+    font-size: 14pt !important;
+    font-weight: 700 !important;
+  }
+  .mpr-ef-status-badge {
+    font-size: 7.5pt !important;
+    font-weight: 700 !important;
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+    margin-top: 3px !important;
+  }
+  .mpr-ef-status-badge.status-normal {
+    background-color: #e8f8f5 !important;
+    color: #27ae60 !important;
+    border: 1px solid #a3e4d7 !important;
+  }
+  .mpr-ef-status-badge.status-abnormal {
+    background-color: #fdedec !important;
+    color: #e74c3c !important;
+    border: 1px solid #fadbd8 !important;
+  }
+  .mpr-impression-card {
+    flex: 1 !important;
+    border: 1.5px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+  }
+  .mpr-impression-title {
+    font-size: 8pt !important;
+    font-weight: 800 !important;
+    color: #2c3e50 !important;
+    border-bottom: 1.5px solid #e2e8f0 !important;
+    padding-bottom: 3px !important;
+    margin-bottom: 4px !important;
+    letter-spacing: 0.5px !important;
+  }
+  .mpr-impression-body {
+    font-size: 8.5pt !important;
+    color: #334155 !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Section Title styling */
+  .mpr-section-header-title {
+    font-size: 9pt !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.3px !important;
+    color: #2c3e50 !important;
+    margin: 12px 0 5px 0 !important;
+    border-left: 3px solid #2c3e50 !important;
+    padding-left: 6px !important;
+  }
+
+  /* Data Quantification Table */
+  table.mpr-data-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-bottom: 3px !important;
+  }
+  table.mpr-data-table th {
+    background-color: #f1f5f9 !important;
+    border-bottom: 2px solid #2c3e50 !important;
+    color: #2c3e50 !important;
+    font-weight: 700 !important;
+    font-size: 8pt !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.3px !important;
+    padding: 3px 6px !important;
+    text-align: left !important;
+  }
+  table.mpr-data-table td {
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 3px 6px !important;
+    font-size: 8.5pt !important;
+    color: #0f172a !important;
+    vertical-align: middle !important;
+  }
+  table.mpr-data-table tr.zebra-row {
+    background-color: #f8fafc !important;
+  }
+  table.mpr-data-table tr.mpr-row-highlight {
+    background-color: #fffbeb !important;
+    border-left: 3px solid #d97706 !important;
+  }
+  .mpr-td-param {
+    font-weight: 600 !important;
+  }
+  .mpr-primary-badge {
+    color: #2c3e50 !important;
+    font-weight: bold !important;
+  }
+  .mpr-td-val {
+    text-align: center !important;
+    font-weight: 700 !important;
+  }
+  .mpr-td-range {
+    text-align: center !important;
+    color: #475569 !important;
+  }
+  .mpr-td-status {
+    text-align: center !important;
+    font-weight: 700 !important;
+    font-size: 8pt !important;
+  }
+  .mpr-status-dot {
+    display: inline-block !important;
+    width: 5px !important;
+    height: 5px !important;
+    border-radius: 50% !important;
+    margin-right: 4px !important;
+    vertical-align: middle !important;
+  }
+  .mpr-status-normal {
+    color: #27ae60 !important;
+  }
+  .mpr-status-normal .mpr-status-dot {
+    background-color: #27ae60 !important;
+  }
+  .mpr-status-abnormal {
+    color: #e74c3c !important;
+  }
+  .mpr-status-abnormal .mpr-status-dot {
+    background-color: #e74c3c !important;
+  }
+  .mpr-table-note {
+    font-size: 7pt !important;
+    color: #64748b !important;
+    font-style: italic !important;
+    margin-top: 1px !important;
+  }
+
+  /* Diagnostic Imaging Plate */
+  .mpr-imaging-plate-section {
+    margin-bottom: 8px !important;
+  }
+  .mpr-imaging-plate {
+    display: flex !important;
+    gap: 8px !important;
+    background-color: #050d1a !important;
+    padding: 8px !important;
+    border-radius: 6px !important;
+    justify-content: center !important;
+    border: 1px solid #dddddd !important;
+  }
+  .mpr-plate-cell {
+    flex: 1 !important;
+    text-align: center !important;
+    max-width: 48% !important;
+  }
+  .mpr-plate-img {
+    width: 100% !important;
+    height: 140px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto 4px auto !important;
+  }
+  .mpr-plate-caption {
+    font-size: 7.5pt !important;
+    color: #94a3b8 !important;
+    font-weight: 500 !important;
+  }
+  .mpr-plate-legend {
+    text-align: center !important;
+    font-size: 7pt !important;
+    color: #64748b !important;
+    margin-top: 3px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Footer & Signature block */
+  .mpr-footer {
+    margin-top: 60px !important;
+    border-top: 1.5px solid #e2e8f0 !important;
+    padding-top: 6px !important;
+  }
+  .mpr-disclaimer-text {
+    font-size: 7.5pt !important;
+    color: #64748b !important;
+    line-height: 1.35 !important;
+    margin-bottom: 10px !important;
+    text-align: justify !important;
+  }
+  .mpr-signature-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-top: 15px !important;
+  }
+  .mpr-signature-block {
+    width: 32% !important;
+  }
+  .mpr-signature-line {
+    border-top: 1.5px solid #475569 !important;
+    margin-bottom: 3px !important;
+  }
+  .mpr-signature-label {
+    font-size: 7.5pt !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+  }
+  .mpr-signature-date {
+    font-size: 7pt !important;
+    color: #64748b !important;
+    margin-top: 1px !important;
+  }
+  .mpr-stamp-box {
+    width: 22% !important;
+    height: 42px !important;
+    border: 1px dashed #cbd5e1 !important;
+    border-radius: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .mpr-stamp-placeholder {
+    font-size: 7pt !important;
+    color: #94a3b8 !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  /* Prevent page breaks inside critical elements to guarantee 1-page fit */
+  .mpr-patient-block,
+  .mpr-dashboard,
+  .mpr-data-table,
+  .mpr-imaging-plate-section,
+  .mpr-footer {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
 }

@@ -31,13 +31,15 @@ function SeverityIcon({ diagnosis, size = 24 }) {
 }
 
 function EFGauge({ value, color }) {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
   if (value == null) return null
   const pct = Math.min(100, Math.max(0, value))
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 10.5, color: '#64748b' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6, fontSize: 10.5, color: isDark ? '#94a3b8' : '#6b7280' }}>
         <span>0%</span>
-        <span style={{ color: '#22c55e', fontWeight: 700 }}>Normal threshold ≥ 55%</span>
+        <span style={{ color: isDark ? '#4ade80' : '#16a34a', fontWeight: 700 }}>Normal threshold ≥ 55%</span>
         <span>100%</span>
       </div>
       <div style={{
@@ -66,9 +68,9 @@ function EFGauge({ value, color }) {
         }} />
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 10.5 }}>
-        <span style={{ color: '#ef4444', fontWeight: 600 }}>Critical</span>
+        <span style={{ color: isDark ? '#f87171' : '#dc2626', fontWeight: 600 }}>Critical</span>
         <span style={{ color, fontWeight: 800, fontSize: 13 }}>{value.toFixed(1)}% EF</span>
-        <span style={{ color: '#22c55e', fontWeight: 600 }}>Optimal</span>
+        <span style={{ color: isDark ? '#4ade80' : '#16a34a', fontWeight: 600 }}>Optimal</span>
       </div>
     </div>
   )
@@ -83,154 +85,186 @@ export default function DiagnosisBanner({ diagnosis, efFinal }) {
   const activeIdx = SEVERITY_LEVELS.findIndex(s => s.key === diagnosis)
   const activeSev = SEVERITY_LEVELS[activeIdx] || SEVERITY_LEVELS[0]
 
-  const titleColor    = isDark ? '#f8fafc' : '#0f172a'
-  const subtitleColor = isDark ? '#94a3b8'  : '#475569'
+  const titleColor    = isDark ? '#f1f5f9' : '#111827'
+  const subtitleColor = isDark ? '#94a3b8' : '#6b7280'
   const dividerColor  = isDark ? palette.border : palette.border
 
   return (
-    <div
-      className="diag-banner fade-in-up"
-      style={{
-        background: palette.bg,
-        border: `1px solid ${palette.border}`,
-        borderRadius: 16,
-        padding: '28px 32px',
-        marginBottom: 22,
-        boxShadow: `0 8px 32px ${palette.glow}, 0 1px 3px rgba(0,0,0,0.1)`,
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-    >
-      {/* Decorative background circle */}
-      <div style={{
-        position: 'absolute', right: -60, top: -60,
-        width: 240, height: 240, borderRadius: '50%',
-        background: `${activeSev.color}08`,
-        pointerEvents: 'none',
-      }} />
-      <div style={{
-        position: 'absolute', right: 80, bottom: -80,
-        width: 160, height: 160, borderRadius: '50%',
-        background: `${activeSev.color}05`,
-        pointerEvents: 'none',
-      }} />
+    <>
+      {/* Print-only clinical impression layout */}
+      <div className="print-only-impression">
+        <h3 style={{ margin: '0 0 10px', fontSize: '13pt', fontWeight: 'bold', borderBottom: '2px solid #000000', paddingBottom: 5 }}>
+          Clinical Impression &amp; Diagnosis
+        </h3>
+        <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 15 }}>
+          <tbody>
+            <tr style={{ borderBottom: '1px solid #e2e8f0' }}>
+              <td style={{ padding: '8px 0', width: '180px', fontSize: '10.5pt' }}><strong>Primary Diagnosis:</strong></td>
+              <td style={{ padding: '8px 0', fontSize: '10.5pt', fontWeight: 'bold' }}>{cfg.title}</td>
+            </tr>
+            <tr style={{ borderBottom: '1px solid #e2e8f0' }}>
+              <td style={{ padding: '8px 0', fontSize: '10.5pt' }}><strong>Severity Level:</strong></td>
+              <td style={{ padding: '8px 0', fontSize: '10.5pt', fontWeight: 'bold', color: activeSev.color }}>{diagnosis}</td>
+            </tr>
+            <tr style={{ borderBottom: '1px solid #e2e8f0' }}>
+              <td style={{ padding: '8px 0', fontSize: '10.5pt' }}><strong>Ejection Fraction (EF):</strong></td>
+              <td style={{ padding: '8px 0', fontSize: '10.5pt', fontWeight: 'bold' }}>
+                {efFinal != null ? `${efFinal.toFixed(1)}%` : '—'} (Normal Range: &ge; 55%)
+              </td>
+            </tr>
+            <tr>
+              <td style={{ padding: '8px 0', fontSize: '10.5pt', verticalAlign: 'top' }}><strong>Assessment Summary:</strong></td>
+              <td style={{ padding: '8px 0', fontSize: '10.5pt', lineHeight: 1.5 }}>{cfg.subtitle}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      {/* ── Top row ── */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', marginBottom: 24 }}>
-
-        {/* Left: icon + title */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18, flex: 1 }}>
-          {/* Animated icon badge */}
-          <div
-            className="diag-icon-pulse"
-            style={{
-              width: 64, height: 64, borderRadius: 18,
-              background: `linear-gradient(135deg, ${activeSev.color}30, ${activeSev.color}15)`,
-              border: `1.5px solid ${activeSev.color}50`,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              flexShrink: 0,
-              boxShadow: `0 8px 24px ${activeSev.color}25`,
-            }}
-          >
-            <SeverityIcon diagnosis={diagnosis} size={28} />
-          </div>
-
-          <div>
-            <div style={{
-              fontSize: 21, fontWeight: 800, color: titleColor,
-              lineHeight: 1.2, letterSpacing: -0.4, marginBottom: 6,
-            }}>
-              {cfg.title}
-            </div>
-            <div style={{ fontSize: 13.5, color: subtitleColor, lineHeight: 1.6, maxWidth: 460 }}>
-              {cfg.subtitle}
-            </div>
-          </div>
-        </div>
-
-        {/* Right: EF value badge */}
+      {/* Screen layout */}
+      <div
+        className="diag-banner fade-in-up no-print"
+        style={{
+          background: palette.bg,
+          border: `1px solid ${palette.border}`,
+          borderRadius: 16,
+          padding: '28px 32px',
+          marginBottom: 22,
+          boxShadow: `0 8px 32px ${palette.glow}, 0 1px 3px rgba(0,0,0,0.1)`,
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Decorative background circle */}
         <div style={{
-          textAlign: 'center',
-          background: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.7)',
-          border: `1.5px solid ${palette.border}`,
-          borderRadius: 14,
-          padding: '14px 24px',
-          flexShrink: 0,
-          backdropFilter: 'blur(8px)',
-        }}>
-          <div style={{ fontSize: 10, color: '#94a3b8', letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 4, fontWeight: 700 }}>
-            Ejection Fraction
-          </div>
-          <div style={{
-            fontSize: 52, fontWeight: 900, color: activeSev.color,
-            lineHeight: 1, letterSpacing: -3,
-            textShadow: `0 0 30px ${activeSev.color}50`,
-          }}>
-            {efFinal != null ? efFinal.toFixed(1) : '—'}
-            {efFinal != null && (
-              <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: 0 }}>%</span>
-            )}
-          </div>
-        </div>
-      </div>
+          position: 'absolute', right: -60, top: -60,
+          width: 240, height: 240, borderRadius: '50%',
+          background: `${activeSev.color}08`,
+          pointerEvents: 'none',
+        }} />
+        <div style={{
+          position: 'absolute', right: 80, bottom: -80,
+          width: 160, height: 160, borderRadius: '50%',
+          background: `${activeSev.color}05`,
+          pointerEvents: 'none',
+        }} />
 
-      {/* ── Severity scale ── */}
-      <div style={{ borderTop: `1px solid ${dividerColor}`, paddingTop: 18, marginBottom: 18 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-          <span style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b', letterSpacing: 0.8, textTransform: 'uppercase' }}>
-            Severity Classification
-          </span>
-          <span style={{
-            fontSize: 11, fontWeight: 700, color: activeSev.color,
-            background: `${activeSev.color}18`,
-            border: `1px solid ${activeSev.color}35`,
-            padding: '3px 12px', borderRadius: 20,
-          }}>
-            {diagnosis || 'Unknown'}
-          </span>
-        </div>
+        {/* ── Top row ── */}
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', marginBottom: 24 }}>
 
-        {/* Segmented severity bar */}
-        <div style={{ display: 'flex', gap: 4, height: 8 }}>
-          {SEVERITY_LEVELS.map((s, i) => (
+          {/* Left: icon + title */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 18, flex: 1 }}>
+            {/* Animated icon badge */}
             <div
-              key={s.key}
+              className="diag-icon-pulse"
               style={{
-                flex: 1,
-                height: '100%',
-                borderRadius: 4,
-                background: s.color,
-                opacity: i === activeIdx ? 1 : 0.18,
-                transition: 'opacity 0.3s',
-                boxShadow: i === activeIdx ? `0 0 8px ${s.color}80` : 'none',
+                width: 64, height: 64, borderRadius: 18,
+                background: `linear-gradient(135deg, ${activeSev.color}30, ${activeSev.color}15)`,
+                border: `1.5px solid ${activeSev.color}50`,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                flexShrink: 0,
+                boxShadow: `0 8px 24px ${activeSev.color}25`,
               }}
-              title={s.label}
-            />
-          ))}
-        </div>
-
-        {/* Labels */}
-        <div style={{ display: 'flex', marginTop: 6 }}>
-          {SEVERITY_LEVELS.map((s, i) => (
-            <div key={s.key} style={{ flex: 1, textAlign: 'center' }}>
-              <span style={{
-                fontSize: 10, fontWeight: i === activeIdx ? 800 : 400,
-                color: i === activeIdx ? s.color : (isDark ? '#334155' : '#cbd5e1'),
-                letterSpacing: 0.2,
-              }}>
-                {s.label}
-              </span>
+            >
+              <SeverityIcon diagnosis={diagnosis} size={28} />
             </div>
-          ))}
-        </div>
-      </div>
 
-      {/* ── EF Gauge ── */}
-      {efFinal != null && (
-        <div style={{ borderTop: `1px solid ${dividerColor}`, paddingTop: 16 }}>
-          <EFGauge value={efFinal} color={activeSev.color} />
+            <div>
+              <div style={{
+                fontSize: 21, fontWeight: 800, color: titleColor,
+                lineHeight: 1.2, letterSpacing: -0.4, marginBottom: 6,
+              }}>
+                {cfg.title}
+              </div>
+              <div style={{ fontSize: 13.5, color: subtitleColor, lineHeight: 1.6, maxWidth: 460 }}>
+                {cfg.subtitle}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: EF value badge */}
+          <div style={{
+            textAlign: 'center',
+            background: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.7)',
+            border: `1.5px solid ${palette.border}`,
+            borderRadius: 14,
+            padding: '14px 24px',
+            flexShrink: 0,
+            backdropFilter: 'blur(8px)',
+          }}>
+            <div style={{ fontSize: 10, color: '#94a3b8', letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 4, fontweight: 700 }}>
+              Ejection Fraction
+            </div>
+            <div style={{
+              fontSize: 52, fontWeight: 900, color: activeSev.color,
+              lineHeight: 1, letterSpacing: -3,
+              textShadow: `0 0 30px ${activeSev.color}50`,
+            }}>
+              {efFinal != null ? efFinal.toFixed(1) : '—'}
+              {efFinal != null && (
+                <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: 0 }}>%</span>
+              )}
+            </div>
+          </div>
         </div>
-      )}
-    </div>
+
+        {/* ── Severity scale ── */}
+        <div style={{ borderTop: `1px solid ${dividerColor}`, paddingTop: 18, marginBottom: 18 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+            <span style={{ fontSize: 10.5, fontWeight: 700, color: isDark ? '#94a3b8' : '#6b7280', letterSpacing: 0.8, textTransform: 'uppercase' }}>
+              Severity Classification
+            </span>
+            <span style={{
+              fontSize: 11, fontWeight: 700, color: activeSev.color,
+              background: `${activeSev.color}18`,
+              border: `1px solid ${activeSev.color}35`,
+              padding: '3px 12px', borderRadius: 20,
+            }}>
+              {diagnosis || 'Unknown'}
+            </span>
+          </div>
+
+          {/* Segmented severity bar */}
+          <div style={{ display: 'flex', gap: 4, height: 8 }}>
+            {SEVERITY_LEVELS.map((s, i) => (
+              <div
+                key={s.key}
+                style={{
+                  flex: 1,
+                  height: '100%',
+                  borderRadius: 4,
+                  background: s.color,
+                  opacity: i === activeIdx ? 1 : 0.18,
+                  transition: 'opacity 0.3s',
+                  boxShadow: i === activeIdx ? `0 0 8px ${s.color}80` : 'none',
+                }}
+                title={s.label}
+              />
+            ))}
+          </div>
+
+          {/* Labels */}
+          <div style={{ display: 'flex', marginTop: 6 }}>
+            {SEVERITY_LEVELS.map((s, i) => (
+              <div key={s.key} style={{ flex: 1, textAlign: 'center' }}>
+                <span style={{
+                  fontSize: 10, fontWeight: i === activeIdx ? 800 : 400,
+                  color: i === activeIdx ? s.color : (isDark ? '#4b5563' : '#cbd5e1'),
+                  letterSpacing: 0.2,
+                }}>
+                  {s.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ── EF Gauge ── */}
+        {efFinal != null && (
+          <div style={{ borderTop: `1px solid ${dividerColor}`, paddingTop: 16 }}>
+            <EFGauge value={efFinal} color={activeSev.color} />
+          </div>
+        )}
+      </div>
+    </>
   )
 }

@@ -7,9 +7,9 @@ import { useTheme } from '../../context/ThemeContext'
 export default function MeasurementsTable({ measurements }) {
   const { theme } = useTheme()
   const isDark   = theme === 'dark'
-  const textMain  = isDark ? '#f9fafb' : '#1a1a2e'
-  const textMuted = isDark ? '#9ca3af' : '#9ca3af'
-  const rowHighlight = isDark ? 'rgba(99,102,241,0.07)' : '#f8fbff'
+  const textMain  = isDark ? '#f1f5f9' : '#111827'
+  const textMuted = isDark ? '#94a3b8' : '#6b7280'
+  const rowHighlight = isDark ? 'rgba(99,102,241,0.07)' : '#f8fafc'
 
   const data = MEASUREMENTS.map((def, i) => {
     const val = measurements[def.key]
@@ -39,8 +39,8 @@ export default function MeasurementsTable({ measurements }) {
       dataIndex: 'val',
       width: '22%',
       render: (val, row) => {
-        if (row.isNull) return <span style={{ color: isDark ? '#4b5563' : '#d9d9d9', fontSize: 12 }}>N/A</span>
-        const color = row.inRange === true ? '#22c55e' : row.inRange === false ? '#ef4444' : textMain
+        if (row.isNull) return <span style={{ color: isDark ? '#4b5563' : '#cbd5e1', fontSize: 12 }}>N/A</span>
+        const color = row.inRange === true ? (isDark ? '#4ade80' : '#16a34a') : row.inRange === false ? (isDark ? '#f87171' : '#dc2626') : textMain
         return (
           <span style={{ fontWeight: 600, fontSize: 13, color }}>
             {val.toFixed(2)} <span style={{ fontWeight: 400, color: textMuted, fontSize: 12 }}>{row.def.unit}</span>
@@ -55,7 +55,7 @@ export default function MeasurementsTable({ measurements }) {
       width: '24%',
       render: (def, row) => (
         <span>
-          <span style={{ fontSize: 12, color: isDark ? '#6b7280' : '#6b7280' }}>{def.range}</span>
+          <span style={{ fontSize: 12, color: isDark ? '#94a3b8' : '#6b7280' }}>{def.range}</span>
           {row.inRange !== null && (
             <Tag
               color={row.inRange ? 'success' : 'error'}
