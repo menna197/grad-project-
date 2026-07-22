@@ -34,10 +34,11 @@ COPY weights/ ./weights/
 COPY run.py   .
 
 # Runtime dirs — created fresh on startup by run.py anyway
-RUN mkdir -p jobs uploads
+RUN mkdir -p jobs uploads && chmod -R 777 jobs uploads
 
-# Railway injects $PORT; expose a sensible default for local runs
-EXPOSE 8000
+# Hugging Face Spaces expects the app on port 7860
+ENV PORT=7860
+EXPOSE 7860
 
 # Health-check for docker-compose / orchestrators
 HEALTHCHECK --interval=30s --timeout=8s --start-period=30s --retries=3 \

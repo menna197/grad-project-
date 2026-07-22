@@ -1,3 +1,13 @@
+---
+title: CardioVision AI
+emoji: ❤️
+colorFrom: blue
+colorTo: red
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # CardioVision — AI Cardiac Ultrasound Analysis System
 
 > Automated echocardiography analysis powered by deep learning.  
